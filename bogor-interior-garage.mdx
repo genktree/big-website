@@ -1,0 +1,119 @@
+---
+title: "Company Profile, Katalog & Kalkulator Estimasi - Bogor Interior Garage"
+description: "Website company profile untuk kontraktor kitchen set & interior di Bogor: katalog 4 ruangan utama, galeri portfolio before/after, dan kalkulator estimasi biaya berbasis komponen dalam satu situs"
+category: "webdev"
+tags: ["React", "Vite", "Tailwind CSS", "Framer Motion", "Netlify"]
+coverImage: "/portfolio/kitchenset-1/1.JPG"
+coverColor: "#B45309"
+year: "2026"
+featured: true
+role: "Frontend Developer"
+timeline: "3+ bulan, berlanjut"
+tools: ["React 19", "Vite", "Tailwind CSS", "Framer Motion", "React Router", "Swiper", "Netlify"]
+outcome: "Menggantikan company profile berbasis WhatsApp/Instagram dengan satu situs terpusat: katalog 4 ruangan, galeri portfolio proyek nyata, dan kalkulator estimasi biaya berbasis komponen"
+liveUrl: ""
+githubUrl: "https://github.com/tourqi/big-website"
+---
+
+## Latar Belakang
+
+Bogor Interior Garage adalah kontraktor kitchen set dan interior di Bogor yang mengerjakan kitchen set, living room, bedroom, musholla, hingga renovasi apartemen dengan skema design & build. Sebelumnya, calon klien hanya bisa melihat hasil kerja lewat feed Instagram dan chat WhatsApp langsung — tidak ada satu tempat yang menampilkan katalog gaya desain per ruangan, portfolio proyek yang sudah selesai, apalagi cara menghitung estimasi biaya sendiri sebelum menghubungi tim.
+
+Saya membangun website ini dari nol sebagai company profile sekaligus alat bantu closing: calon klien bisa menjelajahi katalog 4 ruangan utama (dapur, living room, bedroom, bathroom), membuka detail tiap gaya desain, melihat portfolio proyek nyata lengkap dengan galeri before/after, dan menghitung estimasi biaya sendiri berdasarkan komponen yang dipilih sebelum diarahkan ke WhatsApp.
+
+<ProjectStats stats={[
+  { label: "Timeline", value: "3+ Bulan" },
+  { label: "Tech Stack", value: "Vite + React 19" },
+  { label: "Ruangan Katalog", value: "4" },
+  { label: "Halaman Rute", value: "8" }
+]} />
+
+---
+
+## Goals & Constraints
+
+### Yang Ingin Dicapai
+
+1. **Company profile yang lengkap tapi ringan** — halaman Beranda, Katalog, Kategori Katalog, Detail Gaya, Detail Portfolio, Kitchen Guide, Privacy, dan Terms, semuanya dibungkus satu `AppLayout` dengan routing client-side.
+2. **Kalkulator estimasi biaya berbasis komponen** — calon klien memilih layout, paket material, dan finishing per komponen (bukan sekadar dropdown), lalu langsung mendapat estimasi rentang harga (min–max) yang update real-time.
+3. **Katalog per ruangan dengan bahasa yang benefit-driven** — filter dan label diseragamkan lintas ruangan (dapur, living room, bedroom, bathroom) tapi tetap kontekstual, misalnya "Finishing Permukaan" alih-alih istilah teknis "Top Table".
+4. **Konten mudah diupdate tanpa sentuh kode UI** — proyek portfolio, opsi katalog, material, dan testimoni disimpan di file data terpisah (`projects.js`, `kitchenSetListDesigns.js`, `materialOptions.js`, `roomCatalogue.js`, `testimonials.js`, `configuratorData.js`) supaya foto dan harga bisa diganti tanpa membongkar komponen.
+
+### Constraints
+
+<Callout type="info">
+Proyek ini dikerjakan sendirian sebagai freelance, dengan revisi harga dan foto portfolio yang datang bertahap langsung dari pemilik usaha seiring proyek interior baru selesai dikerjakan. Struktur data harus cukup modular untuk menampung penambahan proyek portfolio dan perubahan harga komponen kapan saja, tanpa merombak ulang halaman katalog atau kalkulator.
+</Callout>
+
+---
+
+## Proses & Arsitektur Data
+
+<ProcessStep number={1} title="Konten Sebagai Modul Data, Terpisah dari UI">
+Semua konten yang sering berubah — daftar proyek portfolio, opsi desain kitchen set, material, testimoni, dan konfigurasi kalkulator — disimpan sebagai modul data terpisah yang dikonsumsi oleh komponen generik seperti `PortfolioDetail.jsx` dan `StyleDetailPage.jsx`. Menambah proyek portfolio baru lengkap dengan galeri before/after cukup dilakukan di `projects.js`, tanpa menyentuh logika tampilan.
+</ProcessStep>
+
+<ProcessStep number={2} title="Kalkulator Estimasi yang Disamakan dengan Struktur Detail Gaya">
+Kalkulator awalnya memakai dropdown sederhana dengan opsi terbatas. Saya merombaknya menjadi struktur `components` dan `options` yang identik dengan `StyleDetailPage`, sehingga setiap ruangan (dapur, living room, bedroom, bathroom) punya komponen seperti layout, paket material, dan top table, masing-masing dengan gambar, deskripsi, dan `pricePerMeter` sendiri. Efeknya: user memilih lewat kartu visual dengan checkmark dan badge harga, bukan sekadar teks di dropdown, dan estimasi total dihitung dengan menjumlahkan harga tiap komponen terpilih dikali ukuran ruangan.
+</ProcessStep>
+
+<ProcessStep number={3} title="Katalog Dinamis per Ruangan">
+Alih-alih membuat halaman katalog terpisah untuk tiap ruangan, saya membangun `RoomTabs`, `CatalogueFilter`, dan `PriceEstimator` sebagai komponen generik yang membaca konfigurasi (`ROOM_ESTIMATOR_CONFIG`, `ROOM_FILTERS_CONFIG`) berbeda per ruangan dari satu file data. Berpindah tab ruangan otomatis mengubah label, opsi filter, dan komponen kalkulator yang ditampilkan, tanpa duplikasi komponen React.
+</ProcessStep>
+
+---
+
+## Arsitektur Teknis
+
+### Stack & Keputusan Teknis
+
+<Callout type="insight">
+Karena situs ini murni company profile dan alat bantu closing tanpa kebutuhan backend atau autentikasi, saya sengaja memilih Vite + React sebagai static site murni yang di-deploy ke Netlify, tanpa framework SSR. Fokusnya ada di kecepatan loading, konsistensi struktur data antar ruangan, dan kemudahan maintenance konten.
+</Callout>
+
+**Frontend & Routing:**
+- **React Router** dengan `AppLayout` sebagai shell bersama untuk semua rute — Beranda, Katalog, Kategori Katalog, Detail Gaya, Detail Portfolio, Kitchen Guide, Privacy, dan Terms.
+- **Tailwind CSS** untuk seluruh styling dengan grid responsif (2 kolom mobile → 3 tablet → 5 desktop untuk kartu komponen kalkulator), dan **Framer Motion** untuk animasi tab ruangan dan transisi kartu.
+- **Swiper** untuk carousel galeri portfolio dan before/after, **react-helmet-async** untuk SEO per halaman.
+
+<ToolsUsed tools={["React 19", "Vite", "Tailwind CSS", "Framer Motion", "React Router", "Swiper", "Netlify"]} />
+
+### Deployment
+
+Situs di-deploy sebagai static build di **Netlify**, dengan `netlify.toml` yang mengatur build command dan redirect `/* → /index.html` untuk menangani client-side routing SPA.
+
+---
+
+## Tantangan Teknis
+
+<ProcessStep number={1} title="Merombak Kalkulator dari Dropdown Menjadi Komponen Visual">
+Kalkulator versi awal hanya punya 3–4 opsi berbasis dropdown teks, terasa terputus dari pengalaman menjelajah katalog yang sudah kaya gambar. Solusinya: menyamakan struktur data kalkulator (`components` + `options`) dengan struktur yang sudah dipakai di halaman detail gaya, sehingga logic harga bisa dipakai ulang dan setiap opsi otomatis punya gambar, deskripsi, dan info penyesuaian harga tanpa menulis ulang UI dari nol.
+</ProcessStep>
+
+<ProcessStep number={2} title="Menyatukan 4 Ruangan Tanpa Duplikasi Komponen">
+Setiap ruangan (dapur, living room, bedroom, bathroom) punya terminologi dan opsi yang berbeda — dapur bicara soal "layout" dan "top table", kamar tidur bicara soal "tipe ranjang" dan "material headboard". Menulis halaman terpisah per ruangan akan menduplikasi banyak logic. Solusinya: satu set komponen (`RoomTabs`, `CatalogueFilter`, `PriceEstimator`) yang membaca konfigurasi per ruangan dari objek data terpusat, sehingga menambah ruangan baru di masa depan cukup menambah entri konfigurasi, bukan menulis komponen baru.
+</ProcessStep>
+
+<ProcessStep number={3} title="Menjaga Kalkulasi Harga Tetap Masuk Akal di Semua Kombinasi">
+Karena harga dihitung dari penjumlahan tiap komponen terpilih dikali ukuran ruangan, kombinasi yang tidak lengkap (misalnya user belum memilih semua komponen) atau ukuran ruangan yang ekstrem berisiko menghasilkan estimasi yang aneh atau bahkan nol. Solusinya: memvalidasi rentang ukuran input, memberi nilai default yang wajar untuk komponen yang belum dipilih, dan selalu menampilkan rentang min–max (bukan angka tunggal) supaya estimasi tetap terasa realistis sebagai perkiraan awal, bukan harga pasti.
+</ProcessStep>
+
+---
+
+## Hasil
+
+Website ini dipakai sebagai company profile utama Bogor Interior Garage, dengan katalog 4 ruangan, galeri portfolio proyek nyata, dan kalkulator estimasi yang membantu calon klien memahami kisaran biaya sebelum konsultasi langsung. Struktur data yang modular membuat penambahan proyek portfolio baru maupun penyesuaian harga komponen bisa dilakukan cepat mengikuti proyek interior yang baru selesai dikerjakan.
+
+<Callout type="result">
+Proyek ini menunjukkan bahwa untuk company profile jasa design & build dengan katalog multi-ruangan, keputusan paling berdampak bukan di banyaknya pilihan yang ditawarkan, tapi di seberapa konsisten struktur data antar ruangan bisa dipakai ulang — sehingga katalog, detail gaya, dan kalkulator estimasi terasa seperti satu sistem, bukan tiga fitur terpisah.
+</Callout>
+
+---
+
+## Takeaways
+
+**Samakan struktur data antar fitur yang serupa sejak awal.** Menyatukan struktur `components`/`options` kalkulator dengan struktur halaman detail gaya menghemat banyak duplikasi logic harga dan membuat kedua fitur terasa konsisten bagi user.
+
+**Konfigurasi per varian (ruangan) lebih baik daripada komponen per varian.** Empat ruangan dengan terminologi berbeda cukup ditangani lewat satu set komponen generik yang membaca konfigurasi berbeda, bukan empat halaman yang mirip tapi terpisah.
+
+**Estimasi biaya harus jujur soal ketidakpastiannya.** Menampilkan rentang min–max, bukan angka tunggal, menjaga ekspektasi calon klien tetap realistis sekaligus tetap berguna sebagai alat bantu closing sebelum konsultasi langsung.
